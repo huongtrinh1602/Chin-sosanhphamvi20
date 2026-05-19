@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Toán Tư Duy - So Sánh Trực Quan Phạm Vi 20</title>
+    <style>
+        * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #f0fdf4 50%, #e0f2fe 100%);
+            margin: 0; padding: 15px;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-banner {
+            background: linear-gradient(90deg, #db2777 0%, #ea580c 50%, #0284c7 100%);
+            color: #ffffff; font-weight: bold; padding: 14px 20px; border-radius: 20px; 
+            font-size: 1.25rem; margin-bottom: 20px; text-align: center; width: 100%; max-width: 950px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        /* 4 bài trên 1 trang */
+        .exercise-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px; width: 100%; max-width: 950px; margin-bottom: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .exercise-grid { grid-template-columns: 1fr; }
+        }
+
+        .exercise-box {
+            background: #ffffff; border: 4px solid #fbcfe8; border-radius: 24px;
+            padding: 15px; display: flex; flex-direction: column; align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02); position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .box-task-title {
+            font-size: 0.95rem; font-weight: bold; color: #9d174d; background: #fce7f3;
+            padding: 6px 14px; border-radius: 12px; margin-bottom: 15px; width: 100%; text-align: left;
+            border-left: 5px solid #db2777; display: flex; align-items: center; gap: 6px;
+        }
+
+        .compare-zone {
+            display: flex; width: 100%; align-items: center; justify-content: space-between;
+            margin-bottom: 15px; gap: 12px;
+        }
+
+        .side-visual {
+            flex: 1; display: flex; justify-content: center; align-items: center; 
+            background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 16px; 
+            height: 135px; padding: 10px; overflow: hidden;
+        }
+
+        .sign-box-mock {
+            width: 58px; height: 58px; border: 3.5px solid #fcd34d; border-radius: 16px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.9rem; font-weight: bold; color: #b45309; background: #fffbeb;
+            box-shadow: 0 4px 0 #fde68a; transition: all 0.15s;
+        }
+
+        .icon-display-container {
+            display: grid; justify-content: center; justify-items: center; align-items: center; gap: 5px;
+            width: 100%; height: 100%;
+        }
+        
+        .icon-display-container span {
+            display: inline-block; font-size: 1.45rem; line-height: 1.1;
+            filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.05));
+        }
+
+        .keyboard-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+        
+        .sign-btn {
+            height: 52px; background: #ffffff; border: 2.5px solid #cbd5e1; border-radius: 16px;
+            font-size: 1.7rem; font-weight: bold; color: #334155; cursor: pointer; box-shadow: 0 4px 0 #cbd5e1;
+            display: flex; justify-content: center; align-items: center; transition: all 0.05s ease;
+        }
+        .sign-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
+        
+        .sign-btn.v-less { border-color: #fef08a; box-shadow: 0 4px 0 #facc15; color: #ca8a04; }
+        .sign-btn.v-equal { border-color: #bbf7d0; box-shadow: 0 4px 0 #4ade80; color: #16a34a; }
+        .sign-btn.v-greater { border-color: #bae6fd; box-shadow: 0 4px 0 #7dd3fc; color: #0284c7; }
+
+        .exercise-box.box-correct { border-color: #22c55e !important; background-color: #f0fdf4; }
+        .exercise-box.box-correct .side-visual { border-color: #86efac; background-color: #ffffff; }
+        .exercise-box.box-correct .action-block-wrapper { pointer-events: none; opacity: 0.15; }
+        .exercise-box.box-correct .sign-box-mock { border-color: #22c55e; background: #f0fdf4; color: #16a34a; box-shadow: none; }
+
+        .shake-effect { animation: boxWobble 0.25s ease-in-out; border-color: #ef4444 !important; }
+        @keyframes boxWobble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        .next-page-container { width: 100%; max-width: 950px; display: flex; justify-content: center; margin-top: 5px; margin-bottom: 30px; }
+        .next-page-btn {
+            width: 85%; max-width: 360px; height: 54px; background: #22c55e; color: white; font-size: 1.25rem; font-weight: bold; border: none;
+            border-radius: 18px; cursor: pointer; box-shadow: 0 5px 0 #16a34a; display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .next-page-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #16a34a; }
+    </style>
+</head>
+<body>
+
+    <div class="header-banner">🦁 TOÁN TƯ DUY: SO SÁNH TRONG PHẠM VI 20 🚗</div>
+
+    <div class="exercise-grid" id="main-exercise-grid"></div>
+
+    <div class="next-page-container">
+        <button class="next-page-btn" onclick="shuffleNewPage()">🔄 ĐỔI 4 BÀI MỚI TOÀN BỘ ✨</button>
+    </div>
+
+<script>
+    var totalBoxes = 4;
+    var boxAnswers = [];
+    
+    // Kho icon chuẩn, sạch chữ hoàn toàn
+    var themeIconsPool = [
+        '🐱', '🐰', '🦊', '🐸', '🐼', '🦁', '🐵', '🐷', 
+        '🍎', '🍓', '🍉', '🥕', '🍇', '🧁', '🍟', '🍕', 
+        '🚗', '✈️', '🚂', '🚀', '⛵', '⚽', '🧸', '🎈'  
+    ];
+
+    // Hàm tạo âm thanh an toàn - Chỉ kích hoạt khi click chuột / chạm tay
+    function playSoundEffect(isCorrect) {
+        try {
+            var AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            var ctx = new AudioContext();
+            var now = ctx.currentTime;
+            
+            if (isCorrect) {
+                // Tiếng Ting Ting
+                var osc1 = ctx.createOscillator();
+                var gain1 = ctx.createGain();
+                osc1.frequency.setValueAtTime(523.25, now);
+                gain1.gain.setValueAtTime(0.1, now);
+                gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc1.connect(gain1); gain1.connect(ctx.destination);
+                osc1.start(now); osc1.stop(now + 0.08);
+
+                var osc2 = ctx.createOscillator();
+                var gain2 = ctx.createGain();
+                osc2.frequency.setValueAtTime(659.25, now + 0.07);
+                gain2.gain.setValueAtTime(0.1, now + 0.07);
+                gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                osc2.connect(gain2); gain2.connect(ctx.destination);
+                osc2.start(now + 0.07); osc2.stop(now + 0.2);
+            } else {
+                // Tiếng Ố Ồ
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(130, now);
+                osc.frequency.linearRampToValueAtTime(90, now + 0.2);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now); osc.stop(now + 0.22);
+            }
+        } catch (e) {
+            console.log("Trình duyệt chặn âm thanh tạm thời:", e);
+        }
+    }
+
+    function generateResponsiveGridHtml(icon, count) {
+        var columns = 3;
+        if (count <= 4) columns = 2;
+        else if (count <= 9) columns = 3;
+        else if (count <= 16) columns = 4;
+        else columns = 5;
+
+        var gridItems = '';
+        for (var i = 0; i < count; i++) {
+            gridItems += '<span>' + icon + '</span>';
+        }
+        return '<div class="icon-display-container" style="grid-template-columns: repeat(' + columns + ', auto);">' + gridItems + '</div>';
+    }
+
+    function createLayout() {
+        var gridContainer = document.getElementById('main-exercise-grid');
+        var fullHtml = '';
+        for (var i = 0; i < totalBoxes; i++) {
+            boxAnswers.push('');
+            fullHtml += '<div class="exercise-box" id="box-item-' + i + '">' +
+                            '<div class="box-task-title" id="task-title-' + i + '"></div>' +
+                            '<div class="compare-zone">' +
+                                '<div class="side-visual" id="left-visual-' + i + '"></div>' +
+                                '<div class="sign-box-mock" id="sign-view-' + i + '">?</div>' +
+                                '<div class="side-visual" id="right-visual-' + i + '"></div>' +
+                            '</div>' +
+                            '<div style="width:100%;" class="action-block-wrapper" id="action-zone-' + i + '"></div>' +
+                        '</div>';
+        }
+        gridContainer.innerHTML = fullHtml;
+    }
+
+    function shuffleNewPage() {
+        var shuffledPool = [].concat(themeIconsPool);
+        shuffledPool.sort(function() { return 0.5 - Math.random(); });
+
+        for (var i = 0; i < totalBoxes; i++) {
+            var boxElement = document.getElementById('box-item-' + i);
+            if (!boxElement) continue;
+            
+            boxElement.classList.remove('box-correct', 'shake-effect');
+            document.getElementById('sign-view-' + i).innerText = '?';
+
+            var leftCount = Math.floor(Math.random() * 20) + 1;
+            var rightCount = Math.floor(Math.random() * 20) + 1;
+
+            if (leftCount < rightCount) boxAnswers[i] = '<';
+            else if (leftCount === rightCount) boxAnswers[i] = '=';
+            else boxAnswers[i] = '>';
+
+            var currentBoxIcon = shuffledPool[i % shuffledPool.length];
+
+            document.getElementById('task-title-' + i).innerText = "Bài " + (i + 1) + ": Bé hãy đếm hình và chọn dấu đúng:";
+            document.getElementById('left-visual-' + i).innerHTML = generateResponsiveGridHtml(currentBoxIcon, leftCount);
+            document.getElementById('right-visual-' + i).innerHTML = generateResponsiveGridHtml(currentBoxIcon, rightCount);
+
+            var actionArea = document.getElementById('action-zone-' + i);
+            actionArea.innerHTML = 
+                '<div class="keyboard-row">' +
+                    '<button class="sign-btn v-less" onclick="checkCompareChoice(' + i + ', \'<\')">&lt;</button>' +
+                    '<button class="sign-btn v-equal" onclick="checkCompareChoice(' + i + ', \'=\')">=</button>' +
+                    '<button class="sign-btn v-greater" onclick="checkCompareChoice(' + i + ', \'&gt;\')">&gt;</button>' +
+                '</div>';
+        }
+    }
+
+    function checkCompareChoice(boxId, userChoice) {
+        var targetElement = document.getElementById('box-item-' + boxId);
+        var signView = document.getElementById('sign-view-' + boxId);
+        
+        if (signView) signView.innerText = userChoice;
+
+        if (userChoice === boxAnswers[boxId]) {
+            playSoundEffect(true); // Kích hoạt âm thanh đúng an toàn
+            targetElement.classList.remove('shake-effect');
+            targetElement.classList.add('box-correct');
+        } else {
+            playSoundEffect(false); // Kích hoạt âm thanh sai an toàn
+            targetElement.classList.remove('shake-effect');
+            void targetElement.offsetWidth; 
+            targetElement.classList.add('shake-effect');
+            
+            setTimeout(function() {
+                if (!targetElement.classList.contains('box-correct')) {
+                    signView.innerText = '?';
+                }
+            }, 600);
+        }
+    }
+
+    window.onload = function() {
+        createLayout();
+        shuffleNewPage();
+    };
+</script>
+</body>
+</html>
